@@ -488,8 +488,8 @@
     <div class="card">
       <div class="row">
         <select id="queryMode" style="max-width:185px;min-width:165px" title="选择普通提问台的识别方式">
-          <option value="semantic" selected>智能语义识别</option>
-          <option value="rule">规则词面识别（对照）</option>
+          <option value="semantic">智能语义识别</option>
+          <option value="rule" selected>规则词面识别（对照）</option>
           <option value="fh_f">结构化任务 · F平铺</option>
           <option value="fh_h">结构化任务 · H作用域</option>
         </select>
@@ -554,7 +554,7 @@
       <div class="card">
         <h3 style="margin-top:0">学校简介（真实数字化库）</h3>
         <div class="row">
-          <input type="text" id="schoolQ" placeholder="学校名关键词，如 成绩小学">
+          <input type="text" id="schoolQ" placeholder="学校名关键词，如 示例一小学">
           <input type="text" id="schoolYear" placeholder="年份，如 2020" style="max-width:120px;min-width:100px">
           <button id="btnSchoolSearch">检索</button>
         </div>
@@ -2881,7 +2881,7 @@ async function ask(question, requestMeta) {
   if (requestMeta.testControl.enabled && requestMeta.testControl.kind !== "REAL") {
     return syntheticPresentationResponse(question, requestMeta);
   }
-  const selectedQueryMode = document.getElementById("queryMode").value || "semantic";
+  const selectedQueryMode = document.getElementById("queryMode").value || "rule";
   let transportError = "";
   let serverErrorPrompt = "";
   try {

@@ -415,7 +415,7 @@ def evaluate_region(
     else:
         reg = detect_region(region_keyword, connection=connection, question=original_query or '', active_year=year)
     if not reg:
-        return {"error": f"未能识别地区「{region_keyword}」（支持如：长沙县、七台河市、湖南省等区县、地级市与省份名称）"}
+        return {"error": f"未能识别地区「{region_keyword}」（支持登记的区县、地级市与省份名称，如示例市）"}
 
     where_sql = reg["where_sql"]
     where_params = reg["where_params"]

@@ -118,7 +118,7 @@ def main() -> int:
         })
         output = (run_dir / "server.log").open("w", encoding="utf-8")
         process = subprocess.Popen(
-            [sys.executable, str(ROOT / "run_app.py"), "serve", "--host", "127.0.0.1",
+            [sys.executable, str(ROOT / "run_eduta.py"), "serve", "--host", "127.0.0.1",
              "--port", str(port), "--no-browser"], cwd=ROOT, env=env,
             stdout=output, stderr=subprocess.STDOUT,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),

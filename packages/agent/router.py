@@ -1790,7 +1790,7 @@ def _route_query_impl(text: str, context: Optional[Dict[str, Any]] = None) -> Di
             "pending_provenance": ctx.get("pending_provenance") or {},
         }
 
-    # 显式区域必须优先于旧学校焦点。否则“长沙县2020年第1题”在前一轮
+    # 显式区域必须优先于旧学校焦点。否则“示例市2020年第1题”在前一轮
     # 留有last_school时会被错误继承为school_fact。
     from packages.semantic_query.runtime import _literal_region_spans, _literal_school_name_spans
     literal_regions=_literal_region_spans(q_text) if not _literal_school_name_spans(q_text) else []
@@ -2124,13 +2124,13 @@ def _route_query_impl(text: str, context: Optional[Dict[str, Any]] = None) -> Di
         stat_desc = "平均值和中位数" if target_stat == "mean_and_median" else ("中位数" if target_stat == "median" else ("均分" if target_stat == "mean" else "统计量"))
         missing.append(f"您正在查询【{stat_desc}】，请指定具体的评估地区或学校名称（例如：武汉市2020年{stat_desc}是多少？）")
     elif "地区" in q_text:
-        missing.append("请补充具体地区名称（例如：长沙县、七台河市、湖南省等）")
+        missing.append("请补充具体地区名称（例如：示例区、示例市、示例省等）")
     elif "学校" in q_text:
-        missing.append("请补充具体学校名称（例如：长沙县成绩小学、罗泉学校等）")
+        missing.append("请补充具体学校名称（例如：示例市示例区示例一小学、示例二小学等）")
     elif "老师" in q_text or "教师" in q_text:
         missing.append("请提供教师ID（例如：T001、T002）或学校名称")
     else:
-        missing.append("未识别到查询对象。您可以自由提问：①微观配置（如：罗泉学校配置了多少台教师平板电脑？）；②区域大盘（如：长沙县2021数字化水平怎么样？）；③相对排名（如：罗泉学校在区里排第几？）；④整校评估（如：长沙县成绩小学2020数字化水平）")
+        missing.append("未识别到查询对象。您可以自由提问：①微观配置（如：示例二小学配置了多少台教师平板电脑？）；②区域大盘（如：示例市2021数字化水平怎么样？）；③相对排名（如：示例二小学在区里排第几？）；④整校评估（如：示例市示例区示例一小学2020数字化水平）")
 
     pending_context = {
         "last_year": active_year,

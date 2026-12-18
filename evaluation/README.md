@@ -1,36 +1,46 @@
-# EduTA 论文评测材料 / Evaluation materials
+# GovAgent 实验与独立评分
 
-本目录收录论文 *EduTA: A typed-task LLM framework beyond text-to-SQL for adaptive analysis of school and regional educational digitization levels* 的公开实验材料。学校评估原始数据库、由其计算的参考值、系统回答原文和运行日志属于保密数据，不在此发布：可以逐题核对各系统的判定，但不能在原数据上重跑。
+在仓库根目录执行 `python -m govagent demo --suite --all-modes --version 1.2` 可运行完整的离线演示矩阵。用 `--version 1.1` 或 `--version 1.3` 切换方法。五个案例由脚本规划，不适合计算模型性能。
 
-This directory holds the public materials of the paper. The school assessment records, the reference values computed from them, the answer texts and the run logs are confidential and not included.
-
-## 目录
-
-| 路径 | 内容 |
+| 资料 | 用途 |
 |---|---|
-| `test_bank_and_results/site_data_v3_public.json` | 100 道留出测试题（中文原题、应答/拒答/澄清、目标层级、口语指标映射、画图要求、规则提示）；7 个系统第 1 轮的签认状态，失败题的 M1–M4 分层、首次出错阶段、核心正确性、层级关系；EduTA、No-correction、Tool-calling、Tool-calling+chart 的三轮状态；汇总表 |
-| `review_rules/` | 遮盖评审规则原文：各系统的端到端评审、分层归因（layers）、核心正确性（core）、层级混淆（level confusion）。规则中的本地目录已替换为 `<review_dir>` |
-| `scoring/SCORING_DECISIONS.md` | 冻结记录、作者对边界题的决定及其对结果的影响（用评审原判时的成绩与检验）、R11 逐年未采集题项 |
-| `scoring/SUPPLEMENTARY_METHODS.md` | 补充方法：数据与 R11 敏感性、基线配置、评审流程、外部专家抽查、数字可追溯性、token 明细、阶段归因、纠错消融边界、配对效果量、MAC-SQL 配置、R11 合理性检验（与论文正文同一版本）|
-| `scoring/paired_effects.py` | 第 1 轮 EduTA 对各系统的配对效果量：四格计数、Newcombe 配对 95% 区间（未校正）、精确符号检验与 Holm 校正；只读公开数据，直接可运行 |
-| `reference_computation/r11_plausibility.py`、`r11_ambiguous.py`、`r11_common_items.py` | R11 合理性检验：排除项的题号分布、零假设下“当年全部学校为 0”的概率，以及把 7 个无法判定的题×年份按真 0 计入时的全国均值与省份方向；共同题项（四年都采集的 23 题）口径下的跨年方向；需要保密数据，不能在公开环境运行 |
-| `reference_computation/` | 独立于系统的参考值计算脚本：`01_school_scores.py`（学校分，R11）、`01b_topic_scores.py`（二级维度分）、`02_compute.py` + `specs_v6.py`（逐题参考事实）、`full_research_view.sql`。需要保密数据库才能运行 |
-| `baselines/tool_calling/` | Tool-calling 基线（无图表函数）的系统提示与函数层 |
-| `baselines/tool_calling_chart/` | Tool-calling+chart 基线（第十个函数为 EduTA 图表组件；地区函数也接受“全国”，与 EduTA 用同一全国口径）的系统提示、函数层、运行脚本、报告规则 |
-| `test_bank_index/eduta_test_bank_index.html` | 单文件离线题库索引：主结果表、三轮结果表、按题型/系统/三轮表现筛选、逐题卡片、状态矩阵、两系统对比。直接用浏览器打开；不发起任何网络请求。`build_public_site.py` 把 `site_data_v3_public.json` 嵌入页面模板 `page_template.html` 重新生成，并检查输出中没有参考值、评审理由和本地路径 |
-| `baselines/text_to_sql/` | Direct-SQL 与 MAC-SQL：运行脚本、MAC-SQL 适配器与相对上游的改动补丁、上游版本、两者共用的数据说明文档 |
+| [工具定义](baselines/tool_calling_chart/tool_layer.py) | 四组共享的函数、参数校验和计算入口 |
+| [系统提示](baselines/tool_calling_chart/SYSTEM_PROMPT.txt) · [规则](baselines/tool_calling_chart/REPORT_RULES.md) | 共用任务描述、统计口径、年度采集范围和回答协议 |
+| [方法说明](../docs/ARCHITECTURE.md) | 实验组、版本和修订边界 |
+| [离线用例](../tests/r3/r3_cases.json) | 84 个作者构造的开发案例，覆盖小样本与识别风险 |
+| [运行说明](../docs/RUNNING.md) | 模型连接、输入约束、批处理和回执 |
+| [分析代码](../govagent/analysis.py) | 三轮全通过率和配对分析 |
 
-## 系统名与代码配置
+## 独立判定
 
-EduTA = G1（程序校正开启）；No-correction = G1（程序校正关闭）；Rule-based = G0；Tool-calling / Tool-calling+chart / Direct-SQL / MAC-SQL 为对照基线。论文中的自由工具调用对照对应这里的 Tool-calling 系列。带图版本 Tool-calling+chart 共独立运行三轮，使用与 EduTA 相同的注册算子与图表组件。所有模型调用为 DeepSeek-V4.1-Flash（官方 API，别名 `deepseek-flash`）。
+生成与评分使用分离的输入。模型只接收[问题文件](../examples/questions.jsonl)中的问题，`score` 只接收独立判定。向评审提供盲化答复前，仍需核对脱敏和图表是否完整。报告的 Full 判定应由独立评审按事先确定的标准给出。内置审计或演示脚本没有权力生成评测标签。
 
-## 判定口径
+```bash
+python -m govagent score examples/verdicts.jsonl
+```
 
-- 正确 = `PASS` 或 `CLARIFY_OK`（对应澄清题的合理澄清）；`NE`（基础设施故障）计为错误。
-- 端到端状态是主结果；分层、首次出错阶段、核心正确性、层级关系是对第 1 轮失败答案的遮盖再分析，不改变主结果。
-- 首次出错阶段：M1 错为“理解”，否则 M2 错为“计算”，否则为“输出”。
-- 评审由 AI 在遮盖系统身份、可见参考值的条件下完成，边界题由作者按补充材料中列出的三条裁决原则裁决；1 位外部专家抽查 112 份答案，与报告判定一致 92.8%（κ = 0.84）。
+[虚构判定样例](../examples/verdicts.jsonl)有 2 个题号、2 个实验组、3 次重复。完整组的第二题缺少一个有效判定，结果是 1/1，对照组为 1/2。两组共同有效的只有第一题，故 `shared` 为 1。该例仅说明分母。
 
-## 发布时的改动
+每个 UTF-8 JSONL 文件只放同一套题和同一个预定比较面板。每行恰含以下字段。
 
-仅替换本地路径：评审规则中的目录改为 `<review_dir>`；`baselines/text_to_sql/paths.py` 的未采集题项路径改为环境变量 `TE_UNCOLLECTED_ITEMS`（默认 `research_rules/UNCOLLECTED_ITEMS_v1.json`）；`baselines/tool_calling_chart/paths.py` 的项目根默认值改为 `.`；`reference_computation/common.py` 删去一条含本地路径的注释。代码逻辑、提示词和规则文字未改。题库索引页面由 OpenAI 编码助手按作者给定的规格编写，数据与 `site_data_v3_public.json` 逐字节一致。X06 的 EduTA 与 No-correction 答案在归因后经作者签认为正确，公开数据中不再附带其失败字段。
+| 字段 | 取值 |
+|---|---|
+| `version` | GovAgent 对照版本，`1.1`、`1.2` 或 `1.3`，同面板基线用同一版本标记 |
+| `model` | 写作模型，建议包含精度与版本，不可混合 FP8 和 BF16 |
+| `judge` | 独立评审标识。程序保留各评审结果 |
+| `mode` | 首页四种模式之一。也可导入 `AgentSpec`、`CRITIC`、`Self-Refine`、`MAC-SQL`、`EduTA` 的独立结果 |
+| `id` | 跨系统与三轮保持一致的题号 |
+| `repeat` | 整数 1、2 或 3 |
+| `full_status` | `PASS`、`CLARIFY_OK`、`FAIL`、`REVIEW`、`NE` 或 `INVALID` |
+
+每个版本、模型、评审、系统、题号、轮次组合只能出现一次。重复判定应先在上游核对。超过三轮的结果需事先选定分析协议。
+
+## 如何读表
+
+1. 对同一版本、模型、评审和系统，一题必须有三次有效判定才进入分母。三次均为 `PASS` 或 `CLARIFY_OK` 才计为 All-3 Full 通过。`FAIL`、`REVIEW`、`NE` 是有效的不通过判定。缺失或 `INVALID` 排除整题。`excluded_ids` 基于文件中该组评审所见题号的并集，无法识别整份输入都没有出现的题号。
+2. 每项配对以 `GovAgent_Full` 为第一组。只使用双方均满足三轮要求的题。`gap_pp` 为 100 ×（仅第一组通过数 − 仅第二组通过数）/ 共同有效题数。`individual_95_ci_pp` 为配对比例差的 Newcombe 95% 区间，未做多重比较调整。检验使用双侧精确 McNemar，假设不同题的配对独立。
+3. 每个文件内按版本与写作模型分组，对不同评审的完整组对照检验合并做 Holm 校正。论文四个外部对照与两个评审对应每个题集 8 项比较。加入或缺少系统会改变比较族，请检查 `holm_family_size`。没有共同题目时差值、区间和检验值均返回 `null`，已列出的比较仍占一个校正位置。
+
+## 适用范围
+
+公开评分器汇总用户提供的判定。它不替代独立评审、复原真实题库或启动第三方方法。早期 EduTA 的旧题库索引、依赖私有目录的独立基线脚本和历史统计表已从当前版本移出。原始实现可在[历史提交](https://github.com/Xiaxin1235/GovAgent/tree/c877c4174feff22586444308e932022aafcb00cd)中查阅。

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import hashlib
 import json
 import sqlite3
@@ -44,7 +45,7 @@ def generate(output: Path, with_overlay: bool = False) -> dict:
                 metric.get("level2", "示例分类"), "", 1.0,
             )
     source = output / "education_digitization.sqlite"
-    with sqlite3.connect(source) as conn:
+    with closing(sqlite3.connect(source)) as conn, conn:
         conn.executescript(SCHEMA)
         conn.executemany("INSERT INTO questions VALUES (?,?,?,?,?,?,?,?,?)", metrics.values())
         for year_index, year in enumerate(YEARS):
@@ -63,12 +64,12 @@ def generate(output: Path, with_overlay: bool = False) -> dict:
     result = {"kind": "SYNTHETIC", "schools": 6 * len(YEARS), "questions": len(metrics), "answers": 6 * len(YEARS) * len(metrics)}
     if with_overlay:
         base = output / "metadata.sqlite"
-        with sqlite3.connect(base.as_uri() + "?mode=rwc", uri=True) as conn:
+        with closing(sqlite3.connect(base.as_uri() + "?mode=rwc", uri=True)) as conn, conn:
             conn.execute("ATTACH DATABASE ? AS source", (source.as_uri() + "?mode=ro",))
             conn.execute("CREATE TABLE school_records AS SELECT *, province AS normalized_province, city AS normalized_city, district AS normalized_district FROM source.schools")
             conn.execute("CREATE UNIQUE INDEX school_records_id_year ON school_records(id,year)")
         mapping = output / "mapping.sqlite"
-        with sqlite3.connect(mapping) as conn:
+        with closing(sqlite3.connect(mapping)) as conn, conn:
             conn.executescript("""
             CREATE TABLE record_metadata (source_school_year_id INTEGER, year TEXT, normalized_province TEXT, normalized_city TEXT, normalized_district TEXT, PRIMARY KEY(source_school_year_id,year));
             CREATE TABLE format_extension_v5 (source_school_year_id INTEGER, year TEXT, new_value TEXT, rule_id TEXT, PRIMARY KEY(source_school_year_id,year));
@@ -80,6 +81,7 @@ def generate(output: Path, with_overlay: bool = False) -> dict:
             names[city[:-1]]=names[city]
         names['示例区']=[dict(level='district',province='示例省',city=c,district='示例区') for c in ('示例市','演示市')]
         registry = {"version": "geo-select-v5-full-synthetic", "application_years": list(YEARS),
+            "provinces": [{"name": "示例省", "aliases": ["示例省"], "separate_corps": False}],
             "parent_by_city": {"示例市": "示例省", "演示市": "示例省"}, "city_aliases": {'示例':'示例市','演示':'演示市'},
             "province_aliases": {'示例省':'示例省'}, "districts": {}, "city_parent_ties":{},"name_candidates":names,
             "district_parents":{'示例区':[dict(province='示例省',city=c,years=list(YEARS)) for c in ('示例市','演示市')]}}

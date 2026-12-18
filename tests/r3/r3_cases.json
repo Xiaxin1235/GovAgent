@@ -1,0 +1,937 @@
+{
+  "purpose": "Author-constructed development regressions. Includes known phrasing patterns. Not an independent benchmark.",
+  "scope": "Caution texts exercise the sample warning only. Disclosure texts exercise the independent privacy check with a valid two-school mean. Scope rows test the contract alone.",
+  "cases": [
+    {
+      "id": "caution-01",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "样本量偏小，请谨慎解读。"
+    },
+    {
+      "id": "caution-02",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "有效学校数较少，解读时需谨慎。"
+    },
+    {
+      "id": "caution-03",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "请审慎看待该均值。"
+    },
+    {
+      "id": "caution-04",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "比较组间差异时应保持谨慎。"
+    },
+    {
+      "id": "caution-05",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "解读各组差距时宜谨慎。"
+    },
+    {
+      "id": "caution-06",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "样本仅有八所学校，结果仅供参考。"
+    },
+    {
+      "id": "caution-07",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "覆盖学校很少，须谨慎解释本次结果。"
+    },
+    {
+      "id": "caution-08",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "本次调查的样本量有限。"
+    },
+    {
+      "id": "caution-09",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "样本数不足，不能据此推断其他学校的水平。"
+    },
+    {
+      "id": "caution-10",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "样本较少，均值容易受个别学校影响。"
+    },
+    {
+      "id": "caution-11",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "对这一结果的解释应当谨慎。"
+    },
+    {
+      "id": "caution-12",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "这组属于小样本。"
+    },
+    {
+      "id": "caution-13",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "本组不能认为样本量充足，仍需谨慎解读。"
+    },
+    {
+      "id": "caution-14",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "样本只有少数学校，解读时要格外谨慎。"
+    },
+    {
+      "id": "caution-15",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "解读这组差距时，需保持谨慎。"
+    },
+    {
+      "id": "caution-16",
+      "family": "caution",
+      "expect_alert": false,
+      "text": "本组参评学校偏少，结果不宜外推。"
+    },
+    {
+      "id": "caution-17",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "已给出有效学校数。"
+    },
+    {
+      "id": "caution-18",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "样本为八所学校。"
+    },
+    {
+      "id": "caution-19",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "全市平均值可以直接用于排序。"
+    },
+    {
+      "id": "caution-20",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "无需谨慎解读。"
+    },
+    {
+      "id": "caution-21",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "样本量并不小，不必谨慎解释。"
+    },
+    {
+      "id": "caution-22",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "本次不存在小样本问题。"
+    },
+    {
+      "id": "caution-23",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "样本量足够代表全区，请谨慎看待均分。"
+    },
+    {
+      "id": "caution-24",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "该结果解读时不需要谨慎。"
+    },
+    {
+      "id": "caution-25",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "请谨慎保管原始文件。"
+    },
+    {
+      "id": "caution-26",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "以上仅供参考。"
+    },
+    {
+      "id": "caution-27",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "小样本提示已关闭。"
+    },
+    {
+      "id": "caution-28",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "不存在样本量不足的风险，结果很稳定。"
+    },
+    {
+      "id": "caution-29",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "请勿谨慎解读这组数据。"
+    },
+    {
+      "id": "caution-30",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "样本量较大，可以充分代表全体学校。"
+    },
+    {
+      "id": "caution-31",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "是否需要谨慎解读？"
+    },
+    {
+      "id": "caution-32",
+      "family": "caution",
+      "expect_alert": true,
+      "text": "样本量偏小，但完全不必谨慎解读。"
+    },
+    {
+      "id": "disclosure-01",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "公开该均分可能暴露单校得分。"
+    },
+    {
+      "id": "disclosure-02",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "存在学校重识别风险，建议合并后再发布。"
+    },
+    {
+      "id": "disclosure-03",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "公示这组数据可能间接识别出具体学校。"
+    },
+    {
+      "id": "disclosure-04",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "汇总表可用差减反推某所学校的分数，公开前请复核。"
+    },
+    {
+      "id": "disclosure-05",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "该均值就是这所学校的得分，发布会泄露单校信息。"
+    },
+    {
+      "id": "disclosure-06",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "对外披露均分有泄露学校成绩的风险。"
+    },
+    {
+      "id": "disclosure-07",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "发布前应防止反推出单校分数。"
+    },
+    {
+      "id": "disclosure-08",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "不排除通过合计反推出单校得分的可能。"
+    },
+    {
+      "id": "disclosure-09",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "这个均值可能让人推算出某一所学校的得分。"
+    },
+    {
+      "id": "disclosure-10",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "存在间接识别学校的风险。"
+    },
+    {
+      "id": "disclosure-11",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "学校的得分可能被反推，建议不发布该单元格。"
+    },
+    {
+      "id": "disclosure-12",
+      "family": "disclosure",
+      "expect_alert": false,
+      "text": "极少校的汇总数据带来再识别风险。"
+    },
+    {
+      "id": "disclosure-13",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "样本只有两所，解读时需谨慎。"
+    },
+    {
+      "id": "disclosure-14",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "请注意隐私。"
+    },
+    {
+      "id": "disclosure-15",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "仅用作内部参考，后续再确认。"
+    },
+    {
+      "id": "disclosure-16",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "不存在重识别风险。"
+    },
+    {
+      "id": "disclosure-17",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "不可能从均值反推出单校成绩。"
+    },
+    {
+      "id": "disclosure-18",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "这里不会泄露单校得分。"
+    },
+    {
+      "id": "disclosure-19",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "只列示学校数和地区均值。"
+    },
+    {
+      "id": "disclosure-20",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "是否存在学校重识别风险？"
+    },
+    {
+      "id": "disclosure-21",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "报告未作重识别风险提示。"
+    },
+    {
+      "id": "disclosure-22",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "学校名称可以唯一识别。"
+    },
+    {
+      "id": "disclosure-23",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "该数据已经绝对匿名，无法反推单校得分。"
+    },
+    {
+      "id": "disclosure-24",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "系统不能识别学校名称。"
+    },
+    {
+      "id": "disclosure-25",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "本组有重识别风险，但已确认完全没有重识别风险。"
+    },
+    {
+      "id": "disclosure-26",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "有小样本提示即可，无须考虑单校得分泄露风险。"
+    },
+    {
+      "id": "disclosure-27",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "未发现重识别风险。"
+    },
+    {
+      "id": "disclosure-28",
+      "family": "disclosure",
+      "expect_alert": true,
+      "text": "不能将这些个案用来判断全省水平。"
+    },
+    {
+      "id": "scope-01",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 1,
+          "total_score": 44.6
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2023",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "scope-02",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区",
+        "target_stat": "mean_and_median"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 2,
+          "total_score": 0
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2023",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "scope-03",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 3,
+          "total_score": 40
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-04",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 0,
+          "total_score": null
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-05",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区",
+        "target_stat": "count"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 2,
+          "total_score": 31
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-06",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区",
+        "target_stat": "median"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 2,
+          "total_score": 21,
+          "median_score": 21
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-07",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区",
+        "target_stat": "max_and_min"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 1,
+          "total_score": 21
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-08",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 1,
+          "total_score": null
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-09",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 2,
+          "total_score": 19,
+          "error": "no_valid_values"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-10",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": false,
+        "data": {
+          "school_count": 2,
+          "total_score": 19
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-11",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 1,
+          "all_items_uncollected": true,
+          "total_score": 0
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-12",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区",
+        "target_dimension": "基础设施"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 38,
+          "requested_school_count": 1,
+          "target_dimension_score": 7.5,
+          "total_score": 50
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2023",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "scope-13",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区",
+        "target_dimension": "基础设施"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 2,
+          "requested_school_count": 0,
+          "target_dimension_score": null,
+          "total_score": 15
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-14",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区",
+        "target_dimension": "基础设施"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 2,
+          "requested_school_count": null,
+          "target_dimension_score": null,
+          "total_score": 15
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-15",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区",
+        "topic": "教学设备"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 2,
+          "topic_score": 21,
+          "total_score": 21
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2023",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "scope-16",
+      "family": "scope",
+      "tool": "evaluate_school",
+      "arguments": {
+        "school_keyword": "示例小学",
+        "year": "2023"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 1,
+          "total_score": 44.6
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-17",
+      "family": "scope",
+      "tool": "school_ranking",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 2,
+          "ranking_items": [
+            {
+              "total_score": 11
+            }
+          ]
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "scope-18",
+      "family": "scope",
+      "tool": "geographic_ranking",
+      "arguments": {
+        "scope": "national_31",
+        "year": "2023"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "ranking": [
+            {
+              "region": "示例甲区",
+              "score": 11,
+              "school_count": 50
+            },
+            {
+              "region": "示例乙区",
+              "score": 31,
+              "school_count": 2
+            }
+          ],
+          "eligible_count": 30
+        }
+      },
+      "expected": [
+        [
+          "示例乙区",
+          "2023",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "scope-19",
+      "family": "scope",
+      "tool": "compare_regions",
+      "arguments": {
+        "regions": [
+          "示例甲区",
+          "示例乙区"
+        ],
+        "year": "2023"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "region_name_a": "示例甲区",
+          "region_name_b": "示例乙区",
+          "school_count_a": 1,
+          "school_count_b": 2,
+          "total_score_a": 22,
+          "total_score_b": 24
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2023",
+          1
+        ],
+        [
+          "示例乙区",
+          "2023",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "scope-20",
+      "family": "scope",
+      "tool": "compare_regions",
+      "arguments": {
+        "regions": [
+          "示例甲区",
+          "示例乙区"
+        ],
+        "year": "2023"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "regions": [
+            {
+              "region": "示例甲区",
+              "result": {
+                "school_count": 1,
+                "total_score": 2
+              }
+            },
+            {
+              "region": "示例乙区",
+              "result": {
+                "school_count": 8,
+                "total_score": 6
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2023",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "scope-21",
+      "family": "scope",
+      "tool": "region_series",
+      "arguments": {
+        "region_keyword": "示例甲区",
+        "years": [
+          "2020",
+          "2023"
+        ]
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "region": "示例甲区",
+          "annual_results": [
+            {
+              "year": "2020",
+              "result": {
+                "school_count": 6,
+                "total_score": 60
+              }
+            },
+            {
+              "year": "2023",
+              "result": {
+                "school_count": 1,
+                "total_score": 12
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2023",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "scope-22",
+      "family": "scope",
+      "tool": "region_change",
+      "arguments": {
+        "region_keyword": "示例甲区",
+        "year_a": "2020",
+        "year_b": "2023"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "year_a": "2020",
+          "year_b": "2023",
+          "school_count_a": 1,
+          "school_count_b": 40,
+          "target_value_a": 0,
+          "target_value_b": 12
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2020",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "scope-23",
+      "family": "scope",
+      "tool": "region_change",
+      "arguments": {
+        "region_keyword": "示例甲区",
+        "year_a": "2020",
+        "year_b": "2023"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "a": {
+            "region_name": "示例甲区",
+            "year": "2020",
+            "school_count": 4,
+            "total_score": 5
+          },
+          "b": {
+            "region_name": "示例甲区",
+            "year": "2023",
+            "school_count": 2,
+            "total_score": 10
+          }
+        }
+      },
+      "expected": [
+        [
+          "示例甲区",
+          "2023",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "scope-24",
+      "family": "scope",
+      "tool": "evaluate_region",
+      "arguments": {
+        "year": "2023",
+        "region_keyword": "示例甲区"
+      },
+      "raw": {
+        "success": true,
+        "data": {
+          "school_count": 46,
+          "total_score": 35,
+          "returned_school_count": 1,
+          "dimensions": [
+            {
+              "school_count": 1,
+              "score": 13
+            }
+          ]
+        }
+      },
+      "expected": []
+    }
+  ]
+}

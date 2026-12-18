@@ -1,8 +1,15 @@
 {
   "version": "custom-geography-v1",
   "application_years": ["2020", "2021", "2022", "2023"],
-  "parent_by_city": {},
+  "provinces": [{"name": "示例省", "aliases": ["示例省"], "separate_corps": false}],
+  "name_candidates": {
+    "示例省": [{"level":"province","province":"示例省","city":null,"district":null}],
+    "示例市": [{"level":"city","province":"示例省","city":"示例市","district":null}]
+  },
+  "district_parents": {},
+  "city_parent_ties": {},
+  "parent_by_city": {"示例市":"示例省"},
   "city_aliases": {},
-  "province_aliases": {},
+  "province_aliases": {"示例省":"示例省"},
   "districts": {}
 }

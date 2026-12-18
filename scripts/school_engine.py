@@ -56,7 +56,7 @@ def connect(data_path=None):
     p = os.path.abspath(os.path.expanduser(str(data_path))) if data_path else _db_path()
     if not os.path.isfile(p):
         raise FileNotFoundError(
-            f"未找到真实库 {p}。请先运行 python scripts/import_real_data.py")
+            "未找到已登记的学校数据库。请按 docs/DATA.md 生成合成数据或配置授权数据源。")
     uri_path = quote(Path(p).resolve().as_posix(), safe="/:")
     conn = sqlite3.connect(f"file:{uri_path}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
@@ -98,20 +98,6 @@ def load_school_template():
 
 
 _ALIAS_RULES = [
-    ("华中师大一附中", "华中师范大学第一附属中学"),
-    ("华师一附中", "华中师范大学第一附属中学"),
-    ("华中师大", "华中师范大学"),
-    ("华师大", "华中师范大学"),
-    ("北师大", "北京师范大学"),
-    ("华东师大", "华东师范大学"),
-    ("东北师大", "东北师范大学"),
-    ("陕师大", "陕西师范大学"),
-    ("南师大", "南京师范大学"),
-    ("湖南师大", "湖南师范大学"),
-    ("华南师大", "华南师范大学"),
-    ("北大附中", "北京大学附属中学"),
-    ("清华附中", "清华大学附属中学"),
-    ("人大附中", "中国人民大学附属中学"),
     ("一附中", "第一附属中学"),
     ("二附中", "第二附属中学"),
     ("三附中", "第三附属中学"),
@@ -131,7 +117,7 @@ _ALIAS_RULES = [
 
 
 def expand_school_alias(keyword: str) -> str:
-    """将学校常见简称、高校简称与附属学校俗称规范化为主校全名。"""
+    """规范化通用的学校序号与附属学校简称。"""
     from packages.core.school_names import normalize_school_numbers
     kw = normalize_school_numbers(str(keyword).strip(),'chinese')
     curr = kw
@@ -146,10 +132,10 @@ def find_schools(keyword, year=None, limit=20, connection=None):
 
     匹配与排序规则（非仅开头匹配）：
     1. 完全匹配用户原词 / 规范别名 / 城市补全名（最高优先级）
-    2. 结尾匹配（如搜“朝阳学校”匹配“华中师范大学第一附属中学朝阳学校”，搜“王家河中学”匹配“武汉市黄陂区王家河街王家河中学”）
-    3. 开头匹配（如搜“华中师范大学”匹配“华中师范大学第一附属中学”）
-    4. 中间包含匹配（原词或别名出现在校名中间任意位置，如搜“第一附属中学”匹配“华中师范大学第一附属中学初中部”）
-    5. 行政区划+校名联合匹配（如搜“武汉市王家河中学”自动联合匹配市域与校名）
+    2. 结尾匹配（如搜“示例一小学”匹配“示例市示例区示例一小学”）
+    3. 开头匹配（如搜“示例市”匹配“示例市示例区示例一小学”）
+    4. 中间包含匹配（原词或别名出现在校名中间任意位置）
+    5. 行政区划+校名联合匹配（如搜“示例市示例一小学”自动联合匹配市域与校名）
     6. 校名字符长度升序（越接近检索词长度越优先） -> 最新年份降序
     """
     conn = connection or connect()
@@ -159,7 +145,7 @@ def find_schools(keyword, year=None, limit=20, connection=None):
     from packages.core.school_names import normalize_school_numbers
     variants = [kw,expanded_kw,normalize_school_numbers(kw)]
 
-    # 支持 2 字城市名简称自动补齐“市”（如 北京二中 -> 北京市第二中学，武汉二中 -> 武汉市第二中学）
+    # 支持 2 字城市名简称自动补齐“市”
     m_city = re.match(r"^(北京|天津|上海|重庆|武汉|长沙|广州|深圳|杭州|南京|成都|西安|沈阳|大连|青岛|厦门|济南|宁波|哈尔滨|长春|福州|南昌|郑州|合肥|南宁|海口|贵阳|昆明|兰州|西宁|银川|石家庄|太原)(.+)$", kw)
     if m_city:
         city_full = m_city.group(1) + "市"
@@ -175,7 +161,7 @@ def find_schools(keyword, year=None, limit=20, connection=None):
         where_parts.append("school_name LIKE ?")
         params.append(f"%{v}%")
 
-    # 1. 检查是否包含行政区划前缀（如 武汉市王家河中学、北京市朝阳学校）
+    # 1. 检查是否包含行政区划前缀（如 示例市示例一小学）
     m_reg = re.match(r"^((?:[\u4e00-\u9fff]{2,6}?(?:省|市|区|县|旗))+)(.+)$", kw)
     if m_reg:
         reg_prefix, core_name = m_reg.group(1), m_reg.group(2).strip()
@@ -185,7 +171,7 @@ def find_schools(keyword, year=None, limit=20, connection=None):
         )
         params.extend([f"%{reg_prefix}%", f"%{core_name}%"])
 
-    # 2. 检查是否包含空格/逗号分隔的多词（如 武汉 华师一附中）
+    # 2. 检查是否包含空格/逗号分隔的多词（如 示例市 示例一小学）
     tokens = [t for t in re.split(r"[\s,，]+", kw) if len(t) >= 2]
     if len(tokens) >= 2:
         parts = [
@@ -642,7 +628,7 @@ if __name__ == "__main__":
             s.reconfigure(encoding="utf-8", errors="replace")
         except Exception:
             pass
-    hits = find_schools("长沙县成绩小学", year="2020", limit=3)
+    hits = find_schools("示例一小学", year="2020", limit=3)
     print("hits:", hits)
     if hits:
         from packages.agent.composer import render_markdown

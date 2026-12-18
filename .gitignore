@@ -22,7 +22,10 @@
 *.bib
 *.log
 *.jsonl
+!/examples/questions.jsonl
+!/examples/verdicts.jsonl
 *.png
+!/docs/govagent-demo.png
 *.jpg
 *.jpeg
 *.dpapi
@@ -39,6 +42,9 @@ __pycache__/
 venv/
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 build/
 dist/
 .idea/

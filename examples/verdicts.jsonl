@@ -1,0 +1,12 @@
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"GovAgent_Full","id":"demo_1","repeat":1,"full_status":"PASS"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"GovAgent_Full","id":"demo_1","repeat":2,"full_status":"PASS"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"GovAgent_Full","id":"demo_1","repeat":3,"full_status":"PASS"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"GovAgent_Full","id":"demo_2","repeat":1,"full_status":"CLARIFY_OK"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"GovAgent_Full","id":"demo_2","repeat":2,"full_status":"CLARIFY_OK"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"GovAgent_Full","id":"demo_2","repeat":3,"full_status":"INVALID"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"FreeAgent_Base","id":"demo_1","repeat":1,"full_status":"PASS"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"FreeAgent_Base","id":"demo_1","repeat":2,"full_status":"FAIL"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"FreeAgent_Base","id":"demo_1","repeat":3,"full_status":"PASS"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"FreeAgent_Base","id":"demo_2","repeat":1,"full_status":"CLARIFY_OK"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"FreeAgent_Base","id":"demo_2","repeat":2,"full_status":"CLARIFY_OK"}
+{"version":"1.2","model":"fictional-writer","judge":"fictional-judge","mode":"FreeAgent_Base","id":"demo_2","repeat":3,"full_status":"CLARIFY_OK"}

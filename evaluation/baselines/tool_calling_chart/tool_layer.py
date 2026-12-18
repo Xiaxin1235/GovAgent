@@ -2,9 +2,8 @@
 import json
 from contextlib import closing
 
-from paths import ROOT, enable_candidate
-
-enable_candidate()
+from pathlib import Path
+from packages.core import item_collection
 from scripts import school_engine as school, region_engine as region, fact_engine as fact
 from packages.analysis_contract import capabilities
 from packages.core import geography_registry as geography
@@ -13,6 +12,18 @@ from packages.semantic_query.public_tasks import unique_school
 from packages.semantic_query.runtime import _DIMENSION_ALIASES, _explicit_dimension_aliases, _catalogue_alias_items
 from packages.agent.indicator_catalog import match_indicator
 from packages.semantic_query.typed_plan import region_identity
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+def report_rules():
+    """Use the same annual exclusions as the read-only query layer."""
+    rules = ROOT.joinpath("REPORT_RULES.md").read_text(encoding="utf-8")
+    missing = item_collection.rules()["items_by_year"] if item_collection.enabled() else {}
+    rows = [f"{year} 年未采集题号 " + "、".join(map(str, sorted(set(ids))))
+            for year, ids in sorted(missing.items()) if ids]
+    return rules.replace("{{item_availability}}", "\n".join(rows) or "当前配置未指定排除题项。")
 
 
 def prompt_text():
@@ -25,7 +36,7 @@ def prompt_text():
                '不同属性取交集。公办/民办没有可靠结构化字段。')
     return (ROOT.joinpath('SYSTEM_PROMPT.txt').read_text(encoding='utf-8')
             + '\n指标目录\n' + json.dumps(directory, ensure_ascii=False)
-            + '\n报告规则\n' + ROOT.joinpath('REPORT_RULES.md').read_text(encoding='utf-8')
+            + '\n报告规则\n' + report_rules()
             + '\n' + filters)
 
 

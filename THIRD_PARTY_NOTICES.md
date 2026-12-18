@@ -16,3 +16,4 @@ Their code is not bundled in this repository. Each package remains subject to it
 | HTTPX | https://github.com/encode/httpx |
 | OpenAI Python SDK | https://github.com/openai/openai-python |
 | certifi | https://github.com/certifi/python-certifi |
+| pytest (tests only) | https://github.com/pytest-dev/pytest |

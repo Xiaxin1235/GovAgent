@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GovAgent · 学校统计工作台</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/main.css">
+  <script defer src="/static/main.js"></script>
+</head>
+<body>
+  <header class="bar"><div class="shell bar-inner">
+    <div class="brand"><img src="/static/mark.svg" width="34" height="34" alt="">GovAgent</div>
+    <span class="section-label">学校统计工作台</span>
+    <div class="session"><i></i><span id="session">连接本机</span></div>
+    <button id="openHelp" class="quiet" type="button">使用说明</button>
+  </div></header>
+  <main class="shell layout">
+    <aside class="panel">
+      <div class="picker">
+        <h2>实验配置</h2>
+        <label for="version">方法版本</label><select id="version" disabled></select>
+        <label for="mode">实验组</label><select id="mode" disabled></select>
+        <p id="method" class="hint"></p>
+      </div>
+      <section class="samples" id="samples" hidden>
+        <h2>合成示例</h2>
+        <div id="cases"></div>
+      </section>
+      <div class="aside-note" id="notice"></div>
+    </aside>
+    <div class="stage">
+      <form id="run" class="panel question">
+        <div class="row"><label for="question" id="ask-label">统计问题</label><span id="kind" class="meta"></span></div>
+        <textarea rows="2" id="question" aria-describedby="kind" readonly maxlength="4000"></textarea>
+        <label class="consent" hidden id="consent"><input type="checkbox" id="agree">同意将本题、指标目录和工具返回发送给已配置的模型，可能产生费用。</label>
+        <div class="row actions"><span id="state" role="status">准备中…</span>
+          <button class="primary" id="submit" type="submit" disabled><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 3.2 16 10 5 16.8Z" fill="currentColor"/></svg><span>运行分析</span></button>
+        </div>
+      </form>
+      <div id="message" role="alert" hidden></div>
+      <section class="panel result" id="result" aria-label="运行结果" hidden>
+        <div class="report">
+          <div class="row"><div class="row title"><h1>统计报告</h1><span class="pill" id="status"></span></div>
+            <button class="export quiet" id="download" type="button">导出报告 ↓</button>
+          </div>
+          <p id="answer"></p>
+          <div id="charts"></div>
+          <div id="metrics"></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="报告详情">
+          <button type="button" id="tabAudit" role="tab" aria-controls="audit" aria-selected="true">审计与修订</button>
+          <button type="button" id="tabFacts" role="tab" aria-controls="facts" aria-selected="false">统计依据</button>
+          <button type="button" id="tabTools" role="tab" aria-controls="tools" aria-selected="false">工具调用</button>
+        </div>
+        <div id="audit" role="tabpanel" aria-labelledby="tabAudit"></div>
+        <div id="facts" role="tabpanel" aria-labelledby="tabFacts" hidden></div>
+        <div id="tools" role="tabpanel" aria-labelledby="tabTools" hidden></div>
+        <div class="footer"><span id="trace"></span><button class="quiet" id="json" type="button">导出记录 JSON</button></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="row"><h2 id="helpTitle">如何阅读报告</h2><button class="quiet" id="closeHelp" type="button">关闭 ×</button></div>
+    <p>合成示例使用虚构学校、固定的提问和脚本规划。数值来自本地数据库，图表由工具生成。模型模式需单独启动并确认发送。</p>
+    <h3>实验组</h3>
+    <p>FreeAgent 直接读取工具返回。工具反馈组给模型补充统计口径和报告要求。答复审计组根据事实记录检查初稿。完整组结合两者，最多发起一次修订。</p>
+    <h3>版本与边界</h3>
+    <p>v1.1 用于云端重复及分层实验。v1.2 用于论文主对照与一线评审。v1.3 是评测后开发版，补充了极小分组的披露风险提示。</p>
+    <p>审计通过只表示已实现的检查没有再报错。发布前仍需人工核对范围、统计口径和隐私。敏感小组应考虑合并或暂不公布。</p>
+    <p>每次运行独立保存于本机 <code>output/govagent</code>。导出报告可能包含问题、统计值和学校名称，请勿直接公开真实数据。</p>
+  </dialog>
+</body>
+</html>
